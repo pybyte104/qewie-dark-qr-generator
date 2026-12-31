@@ -8,4 +8,4 @@ Open `index.html` in a browser with an internet connection. QR generation happen
 
 ## GitHub Pages
 
-The included workflow deploys the site to GitHub Pages after every push to `main`. Once the first deployment finishes, visit [the live site](https://pybyte104.github.io/qewie-dark-qr-generator/).
+GitHub Pages publishes the site directly from the root of the `main` branch. Changes pushed to `main` are published automatically. Visit [the live site](https://pybyte104.github.io/qewie-dark-qr-generator/).

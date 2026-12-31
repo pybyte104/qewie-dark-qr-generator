@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101012">
+  <meta name="description" content="Make a beautiful QR code in seconds. Free, private, and ready to download.">
+  <title>Qewie — QR code studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#101012;--panel:#18181b;--panel-2:#202023;--line:#303035;--muted:#929298;--text:#f4f3f6;--purple:#aa91ff;--purple-2:#8b6fff;--green:#a4ecb1}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 2%,rgba(119,87,205,.12),transparent 34%),var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;letter-spacing:-.01em}
+    button,input,textarea,select{font:inherit}
+    button{color:inherit}
+    .shell{max-width:1120px;margin:auto;padding:0 30px 60px}
+    header{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+    .brand{display:flex;align-items:center;gap:10px;font:700 21px "Space Grotesk",sans-serif;letter-spacing:-.06em}
+    .brand-mark{width:29px;height:29px;border-radius:9px;background:var(--purple);display:grid;place-items:center;color:#17131f}
+    .brand-mark svg{width:18px;height:18px}
+    .header-note{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:8px}
+    .live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px rgba(164,236,177,.55)}
+    main{padding-top:55px}
+    .eyebrow{display:flex;align-items:center;gap:8px;color:var(--purple);font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .eyebrow svg{width:15px;height:15px}
+    h1{font:600 clamp(38px,6vw,58px)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:17px 0 13px}
+    h1 span{color:var(--purple)}
+    .intro{color:#aaa9b0;font-size:16px;line-height:1.6;margin:0;max-width:520px}
+    .workspace{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr);gap:20px;margin-top:37px;align-items:stretch}
+    .card{background:rgba(24,24,27,.91);border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 60px rgba(0,0,0,.17)}
+    .settings{padding:24px}
+    .card-heading{font:600 16px "Space Grotesk",sans-serif;display:flex;justify-content:space-between;align-items:center;margin-bottom:21px}
+    .step{color:#77767e;font:500 12px "DM Sans",sans-serif}
+    .tabs{display:flex;gap:5px;padding:4px;background:#111113;border:1px solid #2a2a2e;border-radius:11px;margin-bottom:22px}
+    .tab{flex:1;background:transparent;border:0;border-radius:8px;padding:10px 8px;color:#97969d;font-size:13px;font-weight:600;cursor:pointer;transition:background .16s,color .16s}
+    .tab:hover{color:#e7e5ec}
+    .tab.active{background:#2b2638;color:#d9ceff;box-shadow:inset 0 0 0 1px rgba(170,145,255,.18)}
+    .field-label{display:flex;justify-content:space-between;align-items:center;color:#d7d6dc;font-size:13px;font-weight:600;margin:0 0 9px}
+    .hint{color:#77767e;font-size:11px;font-weight:400}
+    textarea,.text-input,select{width:100%;border:1px solid #35353a;border-radius:10px;background:#111113;color:#f1eff5;padding:12px 13px;outline:none;transition:border-color .15s,box-shadow .15s}
+    textarea{min-height:104px;resize:vertical;line-height:1.5}
+    textarea:focus,.text-input:focus,select:focus{border-color:#9279e7;box-shadow:0 0 0 3px rgba(170,145,255,.11)}
+    textarea::placeholder,.text-input::placeholder{color:#65646c}
+    .field{margin-bottom:18px}
+    .wifi-fields{display:grid;gap:14px}
+    .select-row{display:flex;gap:10px}
+    .select-row>*{flex:1;min-width:0}
+    select{height:43px}
+    .divider{height:1px;background:#2c2c31;margin:22px 0 18px}
+    .options-title{font:600 14px "Space Grotesk",sans-serif;margin-bottom:16px}
+    .color-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .color-control{display:flex;align-items:center;gap:10px;border:1px solid #35353a;border-radius:10px;background:#111113;padding:8px 10px}
+    .color-control input[type=color]{width:28px;height:28px;border:0;padding:0;background:transparent;border-radius:6px;cursor:pointer}
+    .color-control input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+    .color-control input[type=color]::-webkit-color-swatch{border:1px solid rgba(255,255,255,.16);border-radius:5px}
+    .color-name{font-size:12px;color:#ceccd3}
+    .size-select{display:flex;align-items:center;gap:10px;margin-top:13px}
+    .size-select label{color:#aaa9b0;font-size:12px;white-space:nowrap}
+    .size-select select{height:38px;padding:8px 10px;font-size:12px}
+    .preview{padding:24px;display:flex;flex-direction:column}
+    .preview-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:17px}
+    .preview-title{font:600 16px "Space Grotesk",sans-serif}
+    .status{font-size:11px;color:#85848c;display:flex;gap:7px;align-items:center}
+    .status:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+    .preview-stage{flex:1;min-height:330px;display:grid;place-items:center;background:radial-gradient(ellipse at center,rgba(170,145,255,.1),transparent 62%),#121214;border:1px solid #2c2c31;border-radius:14px;padding:24px;position:relative;overflow:hidden}
+    .qr-paper{background:#fff;border-radius:12px;padding:14px;box-shadow:0 16px 48px rgba(0,0,0,.35);line-height:0;transition:transform .2s}
+    .qr-paper:hover{transform:translateY(-2px)}
+    #qrcode{width:256px;height:256px;display:grid;place-items:center;overflow:hidden}
+    #qrcode canvas,#qrcode img{max-width:100%;height:auto!important;image-rendering:pixelated}
+    .placeholder{width:256px;height:256px;display:grid;place-items:center;background:#f7f6f9;color:#b8b5c0}
+    .placeholder svg{width:52px;height:52px}
+    .preview-caption{margin-top:16px;text-align:center;color:#898890;font-size:12px;line-height:1.5;max-width:290px}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+    .action{height:45px;border:1px solid #39383f;border-radius:10px;background:#242327;color:#dedce4;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+    .action:hover:not(:disabled){background:#302d37;border-color:#554c6b;transform:translateY(-1px)}
+    .action.primary{background:var(--purple);border-color:var(--purple);color:#17131f}
+    .action.primary:hover:not(:disabled){background:#b9a6ff;border-color:#b9a6ff}
+    .action:disabled{opacity:.42;cursor:not-allowed}
+    .action svg{width:16px;height:16px}
+    .privacy{margin-top:18px;display:flex;align-items:flex-start;gap:8px;color:#85848c;font-size:11px;line-height:1.5}
+    .privacy svg{width:14px;height:14px;flex:none;color:var(--green);margin-top:1px}
+    footer{margin-top:25px;display:flex;justify-content:space-between;color:#67666e;font-size:11px}
+    footer a{color:#aaa8b2;text-decoration:none}
+    footer a:hover{color:var(--purple)}
+    [hidden]{display:none!important}
+    @media(max-width:760px){.shell{padding:0 18px 38px}header{height:68px}.header-note{font-size:11px}main{padding-top:38px}.workspace{grid-template-columns:1fr;margin-top:28px}.preview{min-height:480px}.preview-stage{min-height:330px}.settings,.preview{padding:20px}}
+    @media(max-width:410px){.header-note{display:none}h1{font-size:40px}.color-grid{grid-template-columns:1fr}.actions{grid-template-columns:1fr}.preview{min-height:500px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM15 14h2v2h-2zM18 14h2v2h-2zM15 18h2v2h-2zM19 18h1v2h-1z" fill="currentColor"/><path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6z" fill="#aa91ff"/></svg></span>qewie</div>
+      <div class="header-note"><span class="live-dot"></span> Free QR code studio</div>
+    </header>
+    <main>
+      <div class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg> Your link, in a little square</div>
+      <h1>Good things<br>come <span>in QR codes.</span></h1>
+      <p class="intro">Create a custom QR code for your next big thing. Pick a style, scan the preview, and make it yours.</p>
+      <section class="workspace" aria-label="QR code generator">
+        <div class="card settings">
+          <div class="card-heading">Make your QR code <span class="step">01 / Customize</span></div>
+          <div class="tabs" role="tablist" aria-label="Content type">
+            <button class="tab active" role="tab" aria-selected="true" data-mode="url">Link</button>
+            <button class="tab" role="tab" aria-selected="false" data-mode="text">Text</button>
+            <button class="tab" role="tab" aria-selected="false" data-mode="wifi">Wi-Fi</button>
+          </div>
+          <div id="url-panel" class="mode-panel">
+            <div class="field"><label class="field-label" for="url-value">Your link <span class="hint">Include https://</span></label><input id="url-value" class="text-input" type="url" value="https://qewie.app" placeholder="https://example.com" autocomplete="url"></div>
+          </div>
+          <div id="text-panel" class="mode-panel" hidden>
+            <div class="field"><label class="field-label" for="text-value">Your message <span class="hint">Keep it short for a simpler code</span></label><textarea id="text-value" placeholder="Write a note, address, or anything you like…"></textarea></div>
+          </div>
+          <div id="wifi-panel" class="mode-panel" hidden>
+            <div class="wifi-fields">
+              <div><label class="field-label" for="wifi-name">Network name</label><input id="wifi-name" class="text-input" type="text" placeholder="e.g. Studio Wi-Fi" autocomplete="off"></div>
+              <div><label class="field-label" for="wifi-password">Password</label><input id="wifi-password" class="text-input" type="password" placeholder="Your network password" autocomplete="new-password"></div>
+              <div class="select-row"><div><label class="field-label" for="wifi-security">Security</label><select id="wifi-security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open network</option></select></div><div style="display:flex;align-items:end;padding-bottom:11px"><label style="display:flex;align-items:center;gap:8px;color:#aaa9b0;font-size:12px"><input id="wifi-hidden" type="checkbox"> Hidden network</label></div></div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="options-title">Make it yours</div>
+          <div class="color-grid">
+            <label class="color-control"><input id="dark-color" type="color" value="#17151d" aria-label="QR code color"><span class="color-name">Code color</span></label>
+            <label class="color-control"><input id="light-color" type="color" value="#ffffff" aria-label="Background color"><span class="color-name">Background</span></label>
+          </div>
+          <div class="size-select"><label for="qr-size">Download size</label><select id="qr-size"><option value="256">Small · 256 px</option><option value="512" selected>Medium · 512 px</option><option value="1024">Large · 1024 px</option></select></div>
+        </div>
+        <div class="card preview">
+          <div class="preview-top"><div class="preview-title">Your preview</div><div class="status" id="status">Ready to scan</div></div>
+          <div class="preview-stage"><div class="qr-paper"><div id="qrcode"><div class="placeholder" aria-label="QR code preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v14H5zM29 5h14v14H29zM5 29h14v14H5zM30 29h5v5h-5zM39 29h4v5h-4zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h6v6H9zM33 9h6v6h-6zM9 33h6v6H9z"/></svg></div></div></div></div>
+          <div class="preview-caption" id="caption">A little square that takes people exactly where you want them to go.</div>
+          <div class="actions"><button class="action" id="copy-button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy PNG</button><button class="action primary" id="download-button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download QR</button></div>
+          <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Your content stays in your browser. We don't store or see what you create.</div>
+        </div>
+      </section>
+    </main>
+    <footer><span>Made for links worth sharing.</span><a href="https://github.com/pybyte104/qewie-dark-qr-generator">Open source on GitHub ↗</a></footer>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script>
+    (()=>{
+      const $=id=>document.getElementById(id);
+      const target=$("qrcode"),status=$("status"),copyButton=$("copy-button"),downloadButton=$("download-button");
+      let mode="url",timer=null,qrReady=false;
+      const escapeWifi=value=>value.replace(/([\\;,:\"])/g,"\\$1");
+      function content(){
+        if(mode==="url")return $("url-value").value.trim();
+        if(mode==="text")return $("text-value").value.trim();
+        const name=$("wifi-name").value;
+        if(!name.trim())return "";
+        const security=$("wifi-security").value;
+        const password=$("wifi-password").value;
+        return `WIFI:T:${security};S:${escapeWifi(name)};${security==="nopass"?"":`P:${escapeWifi(password)};`}H:${$("wifi-hidden").checked?"true":"false"};;`;
+      }
+      function showStatus(message,error=false){status.textContent=message;status.style.color=error?"#ff9b9b":"";status.style.setProperty("--unused","");status.style.setProperty("--dot",error?"#ff7777":"#a4ecb1");status.style.setProperty("--status-dot",error?"#ff7777":"#a4ecb1")}
+      function render(){
+        clearTimeout(timer);
+        timer=setTimeout(()=>{
+          const value=content();
+          copyButton.disabled=!value||!qrReady;downloadButton.disabled=!value||!qrReady;
+          if(!value){target.innerHTML='<div class="placeholder" aria-label="Add content to create a QR code"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h14v14H5zM29 5h14v14H29zM5 29h14v14H5zM30 29h5v5h-5zM39 29h4v5h-4zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h6v6H9zM33 9h6v6h-6zM9 33h6v6H9z"/></svg></div>';showStatus("Add your content");return}
+          if(!window.QRCode){showStatus("QR library unavailable",true);copyButton.disabled=true;downloadButton.disabled=true;return}
+          try{
+            target.innerHTML="";
+            new QRCode(target,{text:value,width:256,height:256,colorDark:$("dark-color").value,colorLight:$("light-color").value,correctLevel:QRCode.CorrectLevel.M});
+            qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;showStatus("Ready to scan");
+          }catch(error){target.innerHTML="";qrReady=false;copyButton.disabled=true;downloadButton.disabled=true;showStatus("Too much text for a QR code",true)}
+        },100);
+      }
+      document.querySelectorAll(".tab").forEach(button=>button.addEventListener("click",()=>{
+        mode=button.dataset.mode;
+        document.querySelectorAll(".tab").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active))});
+        document.querySelectorAll(".mode-panel").forEach(panel=>panel.hidden=panel.id!==`${mode}-panel`);
+        $("caption").textContent=mode==="wifi"?"Scan to join your Wi-Fi network. No typing required.":mode==="text"?"A little square that keeps your message just a scan away.":"A little square that takes people exactly where you want them to go.";
+        render();
+      }));
+      ["url-value","text-value","wifi-name","wifi-password","wifi-security","wifi-hidden","dark-color","light-color"].forEach(id=>$(id).addEventListener("input",render));
+      $("qr-size").addEventListener("change",()=>{});
+      function canvas(){return target.querySelector("canvas")}
+      downloadButton.addEventListener("click",()=>{
+        const source=canvas();if(!source)return;
+        const size=Number($("qr-size").value),output=document.createElement("canvas");output.width=size;output.height=size;
+        const context=output.getContext("2d");context.imageSmoothingEnabled=false;context.drawImage(source,0,0,size,size);
+        const link=document.createElement("a");link.download="qewie-qr-code.png";link.href=output.toDataURL("image/png");link.click();
+      });
+      copyButton.addEventListener("click",async()=>{
+        const source=canvas();if(!source)return;
+        try{const blob=await new Promise(resolve=>source.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export failed");await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);showStatus("Copied to clipboard")}
+        catch(error){showStatus("Clipboard not available here",true)}
+      });
+      const statusStyle=document.createElement("style");statusStyle.textContent=".status:before{background:var(--status-dot,#a4ecb1)}";document.head.append(statusStyle);
+      if(!window.QRCode)showStatus("QR library unavailable",true);else render();
+    })();
+  </script>
+</body>
+</html>

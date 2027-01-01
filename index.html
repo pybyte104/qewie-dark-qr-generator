@@ -335,7 +335,7 @@
           <div class="section-rule"></div>
           <div class="section-title">Logo <small>Optional</small></div>
           <div class="logo-row"><label class="logo-button" for="logo-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span id="logo-action">Choose an image</span></label><input class="sr-only" id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><span id="logo-name" class="logo-name">PNG, JPG, or WebP</span><button id="remove-logo" class="logo-button" type="button" hidden aria-label="Remove logo">Remove</button></div><p class="logo-hint">The image stays in your browser. Adding a logo enables high error correction.</p>
-          <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="microdots">Pin dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="hexagons">Hexagons</option><option value="bars">Short bars</option><option value="vertical">Vertical pills</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
+          <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="microdots">Pin dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="hexagons">Hexagons</option><option value="bars">Short bars</option><option value="vertical">Vertical pills</option><option value="merged">Merged squares</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
         </section>
       </section>
     </main>
@@ -376,6 +376,18 @@
             function roundedRect(x,y,width,height,radius,color){
               radius=Math.min(radius,width/2,height/2);context.fillStyle=color;context.beginPath();context.moveTo(x+radius,y);context.arcTo(x+width,y,x+width,y+height,radius);context.arcTo(x+width,y+height,x,y+height,radius);context.arcTo(x,y+height,x,y,radius);context.arcTo(x,y,x+width,y,radius);context.closePath();context.fill();
             }
+            function roundedModule(x,y,size,radii,color){
+              const [topLeft,topRight,bottomRight,bottomLeft]=radii;
+              context.fillStyle=color;context.beginPath();context.moveTo(x+topLeft,y);context.lineTo(x+size-topRight,y);
+              if(topRight)context.quadraticCurveTo(x+size,y,x+size,y+topRight);else context.lineTo(x+size,y);
+              context.lineTo(x+size,y+size-bottomRight);
+              if(bottomRight)context.quadraticCurveTo(x+size,y+size,x+size-bottomRight,y+size);else context.lineTo(x+size,y+size);
+              context.lineTo(x+bottomLeft,y+size);
+              if(bottomLeft)context.quadraticCurveTo(x,y+size,x,y+size-bottomLeft);else context.lineTo(x,y+size);
+              context.lineTo(x,y+topLeft);
+              if(topLeft)context.quadraticCurveTo(x,y,x+topLeft,y);else context.lineTo(x,y);
+              context.closePath();context.fill();
+            }
             function finder(row,column){
               const x=padding+column*cell,y=padding+row*cell,outer=cell*7;
               if(cornerStyle==="circle"){
@@ -394,6 +406,10 @@
               if(finders.some(([top,left])=>row>=top&&row<top+7&&column>=left&&column<left+7))continue;
               if(!qr.isDark(row,column))continue;
               const px=padding+column*cell,py=padding+row*cell;
+              if(pixelStyle==="merged"){
+                const top=row>0&&qr.isDark(row-1,column),right=column<count-1&&qr.isDark(row,column+1),bottom=row<count-1&&qr.isDark(row+1,column),left=column>0&&qr.isDark(row,column-1),radius=cell*.3;
+                roundedModule(px,py,cell,[top||left?0:radius,top||right?0:radius,bottom||right?0:radius,bottom||left?0:radius],ink);continue;
+              }
               if(pixelStyle==="microdots"){
                 context.fillStyle=ink;context.beginPath();context.arc(px+cell/2,py+cell/2,cell*.32,0,Math.PI*2);context.fill();continue;
               }

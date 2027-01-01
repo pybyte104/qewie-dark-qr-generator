@@ -334,8 +334,8 @@
         <section class="card appearance-panel" aria-label="Customize QR code appearance">
           <div class="card-heading">Appearance <span class="step">02 / 03</span></div>
           <div class="section-rule"></div>
-          <div class="section-title">Color palette <small>Catppuccin</small></div>
-          <div class="presets" role="group" aria-label="Color presets">
+          <div class="section-title">Color palette <small>22 options</small></div>
+          <div class="presets" role="group" aria-label="Quick color presets">
             <button class="preset active" type="button" data-preset="mocha" aria-pressed="true"><span class="swatches"><i class="swatch" style="background:#1e1e2e"></i><i class="swatch" style="background:#cdd6f4"></i></span><span class="preset-name">Mocha</span></button>
             <button class="preset" type="button" data-preset="frappe" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#303446"></i><i class="swatch" style="background:#c6d0f5"></i></span><span class="preset-name">Frappé</span></button>
             <button class="preset" type="button" data-preset="macchiato" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#24273a"></i><i class="swatch" style="background:#cad3f5"></i></span><span class="preset-name">Macchiato</span></button>
@@ -344,6 +344,10 @@
             <button class="preset" type="button" data-preset="midnight" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#13213a"></i><i class="swatch" style="background:#e6f2ff"></i></span><span class="preset-name">Midnight</span></button>
             <button class="preset" type="button" data-preset="pine" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#17352b"></i><i class="swatch" style="background:#e7f3e8"></i></span><span class="preset-name">Pine</span></button>
             <button class="preset" type="button" data-preset="ocean" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#13364b"></i><i class="swatch" style="background:#e6f7ff"></i></span><span class="preset-name">Ocean</span></button>
+          </div>
+          <details class="advanced">
+            <summary>More palettes · 14 options</summary>
+            <div class="presets" role="group" aria-label="More color presets">
             <button class="preset" type="button" data-preset="plum" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#3b2047"></i><i class="swatch" style="background:#f6e8ff"></i></span><span class="preset-name">Plum</span></button>
             <button class="preset" type="button" data-preset="rosewood" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#4a202d"></i><i class="swatch" style="background:#ffedf0"></i></span><span class="preset-name">Rosewood</span></button>
             <button class="preset" type="button" data-preset="ember" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#4b2519"></i><i class="swatch" style="background:#fff0df"></i></span><span class="preset-name">Ember</span></button>
@@ -358,17 +362,22 @@
             <button class="preset" type="button" data-preset="mono" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#171717"></i><i class="swatch" style="background:#ffffff"></i></span><span class="preset-name">Mono</span></button>
             <button class="preset" type="button" data-preset="coral" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#482421"></i><i class="swatch" style="background:#fff0eb"></i></span><span class="preset-name">Coral</span></button>
             <button class="preset" type="button" data-preset="orchid" aria-pressed="false"><span class="swatches"><i class="swatch" style="background:#361c48"></i><i class="swatch" style="background:#f6edff"></i></span><span class="preset-name">Orchid</span></button>
-          </div>
+            </div>
+          </details>
           <div class="color-grid"><label class="color-control"><input id="dark-color" type="color" value="#1e1e2e" aria-label="QR modules color"><span class="color-name">QR ink</span></label><label class="color-control"><input id="light-color" type="color" value="#cdd6f4" aria-label="QR background color"><span class="color-name">Paper</span></label></div>
           <div class="section-rule"></div>
           <div class="section-title">Logo <small>Optional</small></div>
           <div class="logo-row"><label class="logo-button" for="logo-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span id="logo-action">Choose an image</span></label><input class="sr-only" id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><span id="logo-name" class="logo-name">PNG, JPG, or WebP</span><button id="remove-logo" class="logo-button" type="button" hidden aria-label="Remove logo">Remove</button></div><p class="logo-hint">The image stays in your browser. Adding a logo enables high error correction.</p>
           <div class="section-rule"></div>
-          <div class="section-title">Export & card design <small>Make it yours</small></div>
+          <div class="section-title">Export <small>Ready-to-go defaults</small></div>
           <div class="advanced-inner">
             <div class="field"><label class="field-label" for="export-mode">Export type</label><select id="export-mode"><option value="card" selected>Designed card</option><option value="qr">QR code only</option></select></div>
-            <div class="advanced-inner" id="card-options">
-            <div class="field"><label class="field-label" for="card-style">Card design</label><select id="card-style"><option value="studio" selected>Studio</option><option value="aurora">Aurora</option><option value="orbit">Orbit</option><option value="neon">Neon</option><option value="editorial">Editorial</option><option value="postcard">Postcard</option><option value="sticker">Sticker</option><option value="terminal">Terminal</option><option value="mono">Monochrome</option></select></div>
+            <div class="field" id="card-style-field"><label class="field-label" for="card-style">Card design</label><select id="card-style"><option value="studio" selected>Studio</option><option value="aurora">Aurora</option><option value="orbit">Orbit</option><option value="neon">Neon</option><option value="editorial">Editorial</option><option value="postcard">Postcard</option><option value="sticker">Sticker</option><option value="terminal">Terminal</option><option value="mono">Monochrome</option></select></div>
+            <div class="field"><label class="field-label" for="export-format">File format</label><select id="export-format"><option value="png" selected>PNG</option><option value="jpg">JPEG</option><option value="webp">WebP</option></select></div>
+            <div class="field" id="quality-field" hidden><label class="field-label" for="export-quality">Image quality</label><select id="export-quality"><option value="0.95" selected>High</option><option value="0.8">Smaller file</option></select></div>
+            <details class="advanced" id="card-options">
+              <summary>Personalize card · text, color, size</summary>
+              <div class="advanced-inner">
             <div class="field"><label class="field-label" for="card-title">Card title</label><input id="card-title" class="text-input" value="A link worth sharing" maxlength="64"></div>
             <div class="field"><label class="field-label" for="card-subtitle">Subtitle</label><input id="card-subtitle" class="text-input" value="Scan with your camera" maxlength="80"></div>
             <div class="field"><label class="field-label" for="card-footer">Footer text</label><input id="card-footer" class="text-input" value="Made to be shared" maxlength="40"></div>
@@ -377,11 +386,10 @@
             <div class="field"><label class="field-label" for="card-frame">QR frame</label><select id="card-frame"><option value="paper" selected>Paper</option><option value="outline">Outline</option><option value="none">None</option></select></div>
             <label class="color-control"><input id="card-accent" type="color" value="#b8c5e1" aria-label="Card accent color"><span class="color-name">Card accent</span></label>
             <label class="check-control"><input id="card-brand" type="checkbox" checked>Show Qori branding</label>
-            </div>
-            <div class="field"><label class="field-label" for="export-format">File format</label><select id="export-format"><option value="png" selected>PNG</option><option value="jpg">JPEG</option><option value="webp">WebP</option></select></div>
-            <div class="field"><label class="field-label" for="export-quality">Image quality</label><select id="export-quality"><option value="0.95" selected>High</option><option value="0.8">Smaller file</option></select></div>
+              </div>
+            </details>
           </div>
-          <p class="logo-hint">Choose a QR-only export or personalize your card. Copy always copies a PNG.</p>
+          <p class="logo-hint">Pick a design and download, or open “Personalize card” for more controls.</p>
           <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="microdots">Pin dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="hexagons">Hexagons</option><option value="bars">Short bars</option><option value="vertical">Vertical pills</option><option value="merged">Merged squares</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
         </section>
       </section>
@@ -409,6 +417,8 @@
       function updateExportMode(){
         const qrOnly=$("export-mode").value==="qr";
         $("card-options").hidden=qrOnly;
+        $("card-style-field").hidden=qrOnly;
+        $("quality-field").hidden=$("export-format").value==="png";
         target.classList.toggle("qr-only",qrOnly);
         $("preview-title").textContent=qrOnly?"QR code preview":"Card preview";
         $("copy-label").textContent=qrOnly?"Copy QR":"Copy card";

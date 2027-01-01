@@ -298,6 +298,8 @@
     .qr-paper{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
     .qr-paper:hover{transform:none}
     #qrcode{width:min(280px,72vw);height:auto;aspect-ratio:4/5;overflow:visible;border-radius:18px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.32))}
+    #qrcode.qr-only{width:min(280px,72vw);aspect-ratio:1/1}
+    #card-options{grid-column:1/-1;width:100%}
     #qrcode canvas{border-radius:18px;image-rendering:auto}
     .placeholder{border-radius:18px}
     @media(max-width:760px){.preview-stage{padding:18px}#qrcode{width:min(280px,76vw)}}
@@ -323,10 +325,10 @@
           <div id="wifi-panel" class="mode-panel" hidden><div class="wifi-fields"><div><label class="field-label" for="wifi-name">Network name</label><input id="wifi-name" class="text-input" type="text" placeholder="e.g. Studio Wi-Fi" autocomplete="off"></div><div><label class="field-label" for="wifi-password">Password</label><input id="wifi-password" class="text-input" type="password" placeholder="Your network password" autocomplete="new-password"></div><div class="select-row"><div><label class="field-label" for="wifi-security">Security</label><select id="wifi-security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open network</option></select></div><label class="check-control"><input id="wifi-hidden" type="checkbox"> Hidden network</label></div></div></div>
         </section>
         <section class="card preview" aria-label="QR code preview and download">
-          <div class="preview-top"><div class="preview-title">Card preview</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
+          <div class="preview-top"><div class="preview-title" id="preview-title">Card preview</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
           <div class="preview-stage"><div class="qr-paper"><div id="qrcode"><div class="placeholder" aria-label="QR code preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h13v13H5zM30 5h13v13H30zM5 30h13v13H5zM30 30h5v5h-5zM38 30h5v5h-5zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h5v5H9zM34 9h5v5h-5zM9 34h5v5h-5z"/></svg></div></div></div></div>
           <p class="preview-caption" id="caption">Live preview of your selected export design.</p>
-          <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy card</button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download card</button></div>
+          <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span id="copy-label">Copy card</span></button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span id="download-label">Download card</span></button></div>
           <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Everything is made in your browser. Your links, passwords, and images are never uploaded or stored.</div>
         </section>
         <section class="card appearance-panel" aria-label="Customize QR code appearance">
@@ -362,13 +364,24 @@
           <div class="section-title">Logo <small>Optional</small></div>
           <div class="logo-row"><label class="logo-button" for="logo-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span id="logo-action">Choose an image</span></label><input class="sr-only" id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><span id="logo-name" class="logo-name">PNG, JPG, or WebP</span><button id="remove-logo" class="logo-button" type="button" hidden aria-label="Remove logo">Remove</button></div><p class="logo-hint">The image stays in your browser. Adding a logo enables high error correction.</p>
           <div class="section-rule"></div>
-          <div class="section-title">Export card <small>Choose a look and file</small></div>
+          <div class="section-title">Export & card design <small>Make it yours</small></div>
           <div class="advanced-inner">
+            <div class="field"><label class="field-label" for="export-mode">Export type</label><select id="export-mode"><option value="card" selected>Designed card</option><option value="qr">QR code only</option></select></div>
+            <div class="advanced-inner" id="card-options">
             <div class="field"><label class="field-label" for="card-style">Card design</label><select id="card-style"><option value="studio" selected>Studio</option><option value="aurora">Aurora</option><option value="orbit">Orbit</option><option value="neon">Neon</option><option value="editorial">Editorial</option><option value="postcard">Postcard</option><option value="sticker">Sticker</option><option value="terminal">Terminal</option><option value="mono">Monochrome</option></select></div>
+            <div class="field"><label class="field-label" for="card-title">Card title</label><input id="card-title" class="text-input" value="A link worth sharing" maxlength="64"></div>
+            <div class="field"><label class="field-label" for="card-subtitle">Subtitle</label><input id="card-subtitle" class="text-input" value="Scan with your camera" maxlength="80"></div>
+            <div class="field"><label class="field-label" for="card-footer">Footer text</label><input id="card-footer" class="text-input" value="Made to be shared" maxlength="40"></div>
+            <div class="field"><label class="field-label" for="card-size">Card size</label><select id="card-size"><option value="640">Compact</option><option value="760" selected>Regular</option><option value="920">Large</option></select></div>
+            <div class="field"><label class="field-label" for="card-corners">Card corners</label><select id="card-corners"><option value="18">Subtle</option><option value="34" selected>Rounded</option><option value="52">Extra round</option></select></div>
+            <div class="field"><label class="field-label" for="card-frame">QR frame</label><select id="card-frame"><option value="paper" selected>Paper</option><option value="outline">Outline</option><option value="none">None</option></select></div>
+            <label class="color-control"><input id="card-accent" type="color" value="#b8c5e1" aria-label="Card accent color"><span class="color-name">Card accent</span></label>
+            <label class="check-control"><input id="card-brand" type="checkbox" checked>Show Qori branding</label>
+            </div>
             <div class="field"><label class="field-label" for="export-format">File format</label><select id="export-format"><option value="png" selected>PNG</option><option value="jpg">JPEG</option><option value="webp">WebP</option></select></div>
             <div class="field"><label class="field-label" for="export-quality">Image quality</label><select id="export-quality"><option value="0.95" selected>High</option><option value="0.8">Smaller file</option></select></div>
           </div>
-          <p class="logo-hint">Quality applies to JPEG and WebP. Copy always copies a PNG card.</p>
+          <p class="logo-hint">Choose a QR-only export or personalize your card. Copy always copies a PNG.</p>
           <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="microdots">Pin dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="hexagons">Hexagons</option><option value="bars">Short bars</option><option value="vertical">Vertical pills</option><option value="merged">Merged squares</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
         </section>
       </section>
@@ -393,7 +406,17 @@
       }
       function showStatus(message,error=false){status.textContent=message;status.classList.toggle("error",error)}
       function placeholder(){target.innerHTML='<div class="placeholder" aria-label="Add content to create a QR code"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h13v13H5zM30 5h13v13H30zM5 30h13v13H5zM30 30h5v5h-5zM38 30h5v5h-5zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h5v5H9zM34 9h5v5h-5zM9 34h5v5H9z"/></svg></div>'}
+      function updateExportMode(){
+        const qrOnly=$("export-mode").value==="qr";
+        $("card-options").hidden=qrOnly;
+        target.classList.toggle("qr-only",qrOnly);
+        $("preview-title").textContent=qrOnly?"QR code preview":"Card preview";
+        $("copy-label").textContent=qrOnly?"Copy QR":"Copy card";
+        $("download-label").textContent=qrOnly?"Download QR":"Download card";
+        $("caption").textContent=qrOnly?"Preview of the QR code file you’ll export.":"Live preview of your selected export design.";
+      }
       function render(){
+        updateExportMode();
         clearTimeout(timer);qrReady=false;latestCanvas=null;copyButton.disabled=true;downloadButton.disabled=true;
         timer=setTimeout(()=>{
           const value=content();
@@ -472,7 +495,9 @@
               roundedRect(x,y,box,box,r,paper);
               context.drawImage(logoImage,x+(box-logoSize)/2,y+(box-logoSize)/2,logoSize,logoSize);
             }
-            const scale=size/512,cardWidth=Math.max(760,output.width/scale+144),cardHeight=cardWidth+190,card=document.createElement("canvas"),cardStyle=$("card-style").value;
+            let finalCanvas=output;
+            if($("export-mode").value==="card"){
+            const scale=size/512,cardWidth=Math.max(Number($("card-size").value),output.width/scale+144),cardHeight=cardWidth+190,card=document.createElement("canvas"),cardStyle=$("card-style").value,cardRadius=Number($("card-corners").value),qrFrameStyle=$("card-frame").value;
             card.width=Math.round(cardWidth*scale);card.height=Math.round(cardHeight*scale);
             const cardContext=card.getContext("2d");cardContext.scale(scale,scale);
             const themes={
@@ -487,6 +512,7 @@
               mono:{start:"#101114",end:"#25272b",fg:"#ffffff",muted:"rgba(255,255,255,.62)",frame:"#ffffff",line:"rgba(255,255,255,.35)",accent:"#ffffff",motif:"mono"}
             };
             const theme=themes[cardStyle]||themes.studio;
+            theme.accent=$("card-accent").value;
             function cardRoundRect(x,y,width,height,radius,color){
               radius=Math.min(radius,width/2,height/2);cardContext.fillStyle=color;cardContext.beginPath();cardContext.moveTo(x+radius,y);cardContext.arcTo(x+width,y,x+width,y+height,radius);cardContext.arcTo(x+width,y+height,x,y+height,radius);cardContext.arcTo(x,y+height,x,y,radius);cardContext.arcTo(x,y,x+width,y,radius);cardContext.closePath();cardContext.fill();
             }
@@ -495,8 +521,8 @@
             }
             const background=cardContext.createLinearGradient(0,0,cardWidth,cardHeight);
             background.addColorStop(0,theme.start);background.addColorStop(1,theme.end);
-            cardRoundRect(0,0,cardWidth,cardHeight,34,background);
-            cardContext.save();cardPath(0,0,cardWidth,cardHeight,34);cardContext.clip();
+            cardRoundRect(0,0,cardWidth,cardHeight,cardRadius,background);
+            cardContext.save();cardPath(0,0,cardWidth,cardHeight,cardRadius);cardContext.clip();
             if(theme.motif==="glow"||theme.motif==="aurora"){
               const glow=cardContext.createRadialGradient(cardWidth-64,118,0,cardWidth-64,118,210);
               glow.addColorStop(0,theme.accent+"55");glow.addColorStop(1,theme.accent+"00");
@@ -527,27 +553,56 @@
               for(let y=32;y<cardHeight;y+=32){cardContext.beginPath();cardContext.moveTo(0,y);cardContext.lineTo(cardWidth,y);cardContext.stroke()}
             }
             cardContext.restore();
-            cardContext.strokeStyle=theme.line;cardContext.lineWidth=theme.motif==="neon"?2:1;cardPath(.5,.5,cardWidth-1,cardHeight-1,34);cardContext.stroke();
-            cardContext.fillStyle=theme.fg;cardContext.font=(theme.motif==="terminal"?"700 15px ui-monospace, monospace":"700 16px -apple-system, BlinkMacSystemFont, sans-serif");cardContext.textAlign="left";cardContext.fillText("QORI",48,60);
-            cardContext.fillStyle=theme.muted;cardContext.font="600 11px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="right";cardContext.fillText("QR STUDIO",cardWidth-48,60);
-            cardContext.fillStyle=theme.fg;cardContext.font="600 31px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="center";
-            cardContext.fillText(mode==="wifi"?"Connect in one scan":mode==="text"?"A little note to keep":"A link worth sharing",cardWidth/2,126);
-            cardContext.fillStyle=theme.muted;cardContext.font="500 14px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.fillText("Scan with your camera",cardWidth/2,158);
+            cardContext.strokeStyle=theme.line;cardContext.lineWidth=theme.motif==="neon"?2:1;cardPath(.5,.5,cardWidth-1,cardHeight-1,cardRadius);cardContext.stroke();
+            function fitText(text,maxWidth,font,weight,size,fallback){
+              const value=text.trim()||fallback;if(!value)return "";
+              let fontSize=size;
+              do{cardContext.font=`${weight} ${fontSize}px ${font}`;fontSize-=1}while(cardContext.measureText(value).width>maxWidth&&fontSize>12);
+              let fitted=value;
+              while(cardContext.measureText(fitted).width>maxWidth&&fitted.length>1)fitted=fitted.slice(0,-2)+"…";
+              return fitted;
+            }
+            const brand=$("card-brand").checked;
+            if(brand){
+              cardContext.fillStyle=theme.fg;cardContext.font=(theme.motif==="terminal"?"700 15px ui-monospace, monospace":"700 16px -apple-system, BlinkMacSystemFont, sans-serif");cardContext.textAlign="left";cardContext.fillText("QORI",48,60);
+              cardContext.fillStyle=theme.muted;cardContext.font="600 11px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="right";cardContext.fillText("QR STUDIO",cardWidth-48,60);
+            }
+            const title=$("card-title").value,subtitle=$("card-subtitle").value;
+            if(title.trim()){
+              cardContext.fillStyle=theme.fg;cardContext.textAlign="center";
+              cardContext.fillText(fitText(title,cardWidth-96,"-apple-system, BlinkMacSystemFont, sans-serif",600,31,""),cardWidth/2,126);
+            }
+            if(subtitle.trim()){
+              cardContext.fillStyle=theme.muted;cardContext.font="500 14px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="center";
+              cardContext.fillText(fitText(subtitle,cardWidth-96,"-apple-system, BlinkMacSystemFont, sans-serif",500,14,""),cardWidth/2,158);
+            }
             const qrX=(cardWidth-output.width/scale)/2,qrY=198,qrFrame=14;
-            if(theme.motif==="postcard")cardContext.setLineDash([8,6]);
-            cardRoundRect(qrX-qrFrame,qrY-qrFrame,output.width/scale+qrFrame*2,output.height/scale+qrFrame*2,18,theme.frame);
-            if(theme.motif==="postcard"){cardContext.strokeStyle=theme.line;cardContext.lineWidth=1;cardContext.strokeRect(qrX-qrFrame,qrY-qrFrame,output.width/scale+qrFrame*2,output.height/scale+qrFrame*2);cardContext.setLineDash([])}
+            if(qrFrameStyle==="paper")cardRoundRect(qrX-qrFrame,qrY-qrFrame,output.width/scale+qrFrame*2,output.height/scale+qrFrame*2,18,theme.frame);
+            if(qrFrameStyle==="outline"||theme.motif==="postcard"){
+              cardContext.strokeStyle=theme.line;cardContext.lineWidth=qrFrameStyle==="outline"?2:1;
+              if(theme.motif==="postcard")cardContext.setLineDash([8,6]);
+              cardPath(qrX-qrFrame,qrY-qrFrame,output.width/scale+qrFrame*2,output.height/scale+qrFrame*2,18);cardContext.stroke();cardContext.setLineDash([]);
+            }
             cardContext.drawImage(output,qrX,qrY,output.width/scale,output.height/scale);
             const dividerY=qrY+output.height/scale+54;
-            cardContext.strokeStyle=theme.line;cardContext.lineWidth=1;cardContext.beginPath();cardContext.moveTo(48,dividerY);cardContext.lineTo(cardWidth-48,dividerY);cardContext.stroke();
-            cardContext.fillStyle=theme.fg;cardContext.font="600 12px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="left";cardContext.fillText(theme.motif==="terminal"?"// READY TO SCAN":"MADE TO BE SHARED",48,dividerY+34);
-            cardContext.fillStyle=theme.muted;cardContext.textAlign="right";cardContext.fillText("QORI  ·  "+(mode==="wifi"?"WI-FI":mode.toUpperCase()),cardWidth-48,dividerY+34);
+            const footer=$("card-footer").value;
+            if(footer.trim()){
+              cardContext.strokeStyle=theme.line;cardContext.lineWidth=1;cardContext.beginPath();cardContext.moveTo(48,dividerY);cardContext.lineTo(cardWidth-48,dividerY);cardContext.stroke();
+              cardContext.fillStyle=theme.fg;cardContext.font="600 12px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="left";
+              cardContext.fillText(fitText(footer,cardWidth-96,"-apple-system, BlinkMacSystemFont, sans-serif",600,12,""),48,dividerY+34);
+            }
+            if(brand){
+              cardContext.fillStyle=theme.muted;cardContext.font="600 11px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="right";
+              cardContext.fillText("QORI  ·  "+(mode==="wifi"?"WI-FI":mode.toUpperCase()),cardWidth-48,dividerY+34);
+            }
             if(theme.motif==="neon"){cardContext.fillStyle=theme.accent;cardContext.fillRect(cardWidth/2-26,cardHeight-28,52,3)}
             if(theme.motif==="mono"){
               cardContext.fillStyle=theme.accent;
               [[cardWidth-60,cardHeight-60],[48,cardHeight-60],[cardWidth-60,92]].forEach(([x,y])=>cardContext.fillRect(x,y,12,12));
             }
-            target.replaceChildren(card);latestCanvas=card;qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;
+            finalCanvas=card;
+            }
+            target.replaceChildren(finalCanvas);latestCanvas=finalCanvas;qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;
             showStatus(logoImage?"Ready · logo protected":"Ready to scan");
           }catch(error){placeholder();showStatus("That’s a lot to fit in one QR code",true)}
         },90);
@@ -559,8 +614,8 @@
         $("caption").textContent=mode==="wifi"?"A Wi-Fi card, ready to share.":mode==="text"?"A text card, ready to share.":"Your QR code, styled as a share-ready card when exported.";
         render();
       }));
-      ["url-value","text-value","wifi-name","wifi-password","wifi-security","wifi-hidden","dark-color","light-color","pixel-style","corner-style","qr-size","correction","quiet-zone","card-style","export-format","export-quality"].forEach(id=>$(id).addEventListener("input",render));
-      ["wifi-security","wifi-hidden","pixel-style","corner-style","qr-size","correction","quiet-zone","card-style","export-format","export-quality"].forEach(id=>$(id).addEventListener("change",render));
+      ["url-value","text-value","wifi-name","wifi-password","wifi-security","wifi-hidden","dark-color","light-color","pixel-style","corner-style","qr-size","correction","quiet-zone","export-mode","card-style","card-title","card-subtitle","card-footer","card-size","card-corners","card-frame","card-accent","card-brand","export-format","export-quality"].forEach(id=>$(id).addEventListener("input",render));
+      ["wifi-security","wifi-hidden","pixel-style","corner-style","qr-size","correction","quiet-zone","export-mode","card-style","card-size","card-corners","card-frame","card-brand","export-format","export-quality"].forEach(id=>$(id).addEventListener("change",render));
       document.querySelectorAll(".preset").forEach(button=>button.addEventListener("click",()=>{
         const [dark,light]=palettes[button.dataset.preset];$("dark-color").value=dark;$("light-color").value=light;
         document.querySelectorAll(".preset").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});render();
@@ -576,9 +631,9 @@
       $("remove-logo").addEventListener("click",removeLogo);
       downloadButton.addEventListener("click",()=>{
         if(!latestCanvas)return;
-        const format=$("export-format").value,mime=format==="jpg"?"image/jpeg":`image/${format}`,quality=Number($("export-quality").value),image=latestCanvas.toDataURL(mime,quality);
+        const format=$("export-format").value,mime=format==="jpg"?"image/jpeg":`image/${format}`,quality=Number($("export-quality").value),image=latestCanvas.toDataURL(mime,quality),kind=$("export-mode").value==="qr"?"qr":"card";
         if(!image.startsWith(`data:${mime};`)){showStatus(`${format.toUpperCase()} export is not supported in this browser`,true);return}
-        const link=document.createElement("a");link.download=`qori-${mode}-card.${format}`;link.href=image;link.click();
+        const link=document.createElement("a");link.download=`qori-${mode}-${kind}.${format}`;link.href=image;link.click();
       });
       copyButton.addEventListener("click",async()=>{
         if(!latestCanvas)return;

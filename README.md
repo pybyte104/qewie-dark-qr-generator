@@ -1,6 +1,6 @@
 # Qori — QR code studio
 
-A mobile-friendly QR generator with a minimalist Catppuccin-inspired interface. Make QR codes for links, text, and Wi-Fi, then customize the palette, colors, pixel shapes, finder-frame style, quiet zone, error correction, and optional center logo. Export a styled card in Studio, Aurora, Orbit, Neon, Editorial, Postcard, Sticker, Terminal, or Monochrome designs as PNG, JPEG, or WebP; copy a PNG card to the clipboard.
+A mobile-friendly QR generator with a minimalist Catppuccin-inspired interface. Make QR codes for links, text, and Wi-Fi, then customize the palette, colors, pixel shapes, finder-frame style, quiet zone, error correction, and optional center logo. Export a QR image by itself or a styled card in Studio, Aurora, Orbit, Neon, Editorial, Postcard, Sticker, Terminal, or Monochrome designs. Card exports support custom titles, subtitles, footer text, accent colors, branding, framing, corner roundness, and card size. Download as PNG, JPEG, or WebP, or copy a PNG to the clipboard.
 
 ## Run locally
 

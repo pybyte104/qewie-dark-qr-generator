@@ -174,11 +174,10 @@
     .eyebrow{color:#8f9aab;font-size:10px;font-weight:600;letter-spacing:.13em}
     h1{margin:11px 0 7px;font:600 clamp(30px,5vw,39px)/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.05em}
     .hero .intro{color:#9ba5b4;font-size:14px}
-    .workspace{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:14px}
-    .settings{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
-    .content-panel,.appearance-panel{min-width:0;padding:21px}
-    .content-panel{border-right:1px solid var(--border)}
-    .appearance-panel{padding-left:20px}
+    .workspace{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);grid-template-areas:"content preview" "appearance preview";gap:14px}
+    .content-panel{grid-area:content;min-width:0;padding:21px}
+    .appearance-panel{grid-area:appearance;min-width:0;padding:21px}
+    .preview{grid-area:preview;min-width:0}
     .card-heading,.preview-title{font:600 14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em}
     .step{color:#758093;font:500 10px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.08em}
     .tabs{margin-bottom:17px}
@@ -210,12 +209,11 @@
       .eyebrow{font-size:9px}
       h1{margin:8px 0 5px;font-size:31px;letter-spacing:-.045em}
       .hero .intro{font-size:13px;line-height:1.45}
-      .workspace{display:grid;grid-template-columns:1fr;gap:11px}
-      .settings{display:contents}
+      .workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"content" "preview" "appearance";gap:11px}
       .content-panel,.appearance-panel,.preview{width:100%;min-width:0;border:1px solid var(--border);border-radius:15px;background:var(--mantle)}
-      .content-panel{order:1;padding:16px}
-      .preview{position:static;order:2;padding:15px}
-      .appearance-panel{order:3;padding:16px}
+      .content-panel{padding:16px}
+      .preview{position:static;padding:15px}
+      .appearance-panel{padding:16px}
       .card-heading{margin-bottom:13px;font-size:14px}
       .tabs{gap:4px;padding:4px;margin-bottom:15px;border-radius:10px}
       .tab{min-height:44px;font-size:13px}
@@ -284,17 +282,17 @@
     .action.primary{background:var(--lavender);color:var(--crust)}
     footer{margin-top:22px}
     @media(max-width:760px){
-      .shell{padding-right:16px;padding-left:16px}
+      .shell{padding-right:16px;padding-bottom:calc(124px + env(safe-area-inset-bottom));padding-left:16px}
       header{height:60px}
       .hero{margin-bottom:20px;padding:34px 0 4px}
       h1{font-size:clamp(35px,9vw,43px)}
-      .workspace{gap:12px}
+      .workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"content" "preview" "appearance";gap:12px}
       .settings,.preview{padding:16px;border-radius:12px}
       .preview{top:auto}
       .preview-stage{min-height:0;padding:16px}
       #qrcode{width:min(232px,calc(100vw - 130px))}
-      .actions{position:static;margin:14px 0 0;padding:0;border:0;border-radius:0;background:none;backdrop-filter:none}
-      .action{min-height:46px}
+      .actions{position:fixed;z-index:30;right:0;bottom:0;left:0;grid-template-columns:.82fr 1.18fr;gap:9px;margin:0;padding:12px 17px calc(12px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(222,231,245,.1);border-radius:0;background:rgba(17,20,27,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+      .action{min-height:49px}
     }
   </style>
 </head>
@@ -309,15 +307,21 @@
         <div class="hero-copy"><div class="eyebrow">YOUR SPACE, YOUR CODE</div><h1>Create a QR code.</h1><p class="intro">Choose what to share, then make the details your own.</p></div>
       </section>
       <section class="workspace" aria-label="QR code studio">
-        <section class="card settings" aria-label="Customize your QR code">
-          <div class="content-panel">
+        <section class="card content-panel" aria-label="Choose QR code content">
           <div class="card-heading">Content <span class="step">01 / 03</span></div>
           <div class="tabs" role="tablist" aria-label="What are we linking to?"><button class="tab active" role="tab" aria-selected="true" data-mode="url">Link</button><button class="tab" role="tab" aria-selected="false" data-mode="text">Text</button><button class="tab" role="tab" aria-selected="false" data-mode="wifi">Wi-Fi</button></div>
           <div id="url-panel" class="mode-panel"><div class="field"><label class="field-label" for="url-value">Link</label><input id="url-value" class="text-input" type="url" placeholder="https://example.com" autocomplete="url" inputmode="url"></div></div>
           <div id="text-panel" class="mode-panel" hidden><div class="field"><label class="field-label" for="text-value">Your message <span class="hint">Shorter scans faster</span></label><textarea id="text-value" placeholder="A note, an address, or a message"></textarea></div></div>
           <div id="wifi-panel" class="mode-panel" hidden><div class="wifi-fields"><div><label class="field-label" for="wifi-name">Network name</label><input id="wifi-name" class="text-input" type="text" placeholder="e.g. Studio Wi-Fi" autocomplete="off"></div><div><label class="field-label" for="wifi-password">Password</label><input id="wifi-password" class="text-input" type="password" placeholder="Your network password" autocomplete="new-password"></div><div class="select-row"><div><label class="field-label" for="wifi-security">Security</label><select id="wifi-security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open network</option></select></div><label class="check-control"><input id="wifi-hidden" type="checkbox"> Hidden network</label></div></div></div>
-          </div>
-          <div class="appearance-panel">
+        </section>
+        <section class="card preview" aria-label="QR code preview and download">
+          <div class="preview-top"><div class="preview-title">Your code</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
+          <div class="preview-stage"><div class="qr-paper"><div id="qrcode"><div class="placeholder" aria-label="QR code preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h13v13H5zM30 5h13v13H30zM5 30h13v13H5zM30 30h5v5h-5zM38 30h5v5h-5zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h5v5H9zM34 9h5v5h-5zM9 34h5v5h-5z"/></svg></div></div></div></div>
+          <p class="preview-caption" id="caption">A clear, high-contrast QR code ready to share.</p>
+          <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy PNG</button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download PNG</button></div>
+          <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Everything is made in your browser. Your links, passwords, and images are never uploaded or stored.</div>
+        </section>
+        <section class="card appearance-panel" aria-label="Customize QR code appearance">
           <div class="card-heading">Appearance <span class="step">02 / 03</span></div>
           <div class="section-rule"></div>
           <div class="section-title">Color palette <small>Catppuccin</small></div>
@@ -332,14 +336,6 @@
           <div class="section-title">Logo <small>Optional</small></div>
           <div class="logo-row"><label class="logo-button" for="logo-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span id="logo-action">Choose an image</span></label><input class="sr-only" id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><span id="logo-name" class="logo-name">PNG, JPG, or WebP</span><button id="remove-logo" class="logo-button" type="button" hidden aria-label="Remove logo">Remove</button></div><p class="logo-hint">The image stays in your browser. Adding a logo enables high error correction.</p>
           <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="bars">Short bars</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
-          </div>
-        </section>
-        <section class="card preview" aria-label="QR code preview and download">
-          <div class="preview-top"><div class="preview-title">Your code</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
-          <div class="preview-stage"><div class="qr-paper"><div id="qrcode"><div class="placeholder" aria-label="QR code preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h13v13H5zM30 5h13v13H30zM5 30h13v13H5zM30 30h5v5h-5zM38 30h5v5h-5zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h5v5H9zM34 9h5v5h-5zM9 34h5v5h-5z"/></svg></div></div></div></div>
-          <p class="preview-caption" id="caption">A clear, high-contrast QR code ready to share.</p>
-          <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy PNG</button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download PNG</button></div>
-          <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Everything is made in your browser. Your links, passwords, and images are never uploaded or stored.</div>
         </section>
       </section>
     </main>

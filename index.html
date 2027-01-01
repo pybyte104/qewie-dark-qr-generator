@@ -335,7 +335,7 @@
           <div class="section-rule"></div>
           <div class="section-title">Logo <small>Optional</small></div>
           <div class="logo-row"><label class="logo-button" for="logo-file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg><span id="logo-action">Choose an image</span></label><input class="sr-only" id="logo-file" type="file" accept="image/png,image/jpeg,image/webp"><span id="logo-name" class="logo-name">PNG, JPG, or WebP</span><button id="remove-logo" class="logo-button" type="button" hidden aria-label="Remove logo">Remove</button></div><p class="logo-hint">The image stays in your browser. Adding a logo enables high error correction.</p>
-          <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="bars">Short bars</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
+          <details class="advanced"><summary>Advanced settings</summary><div class="advanced-inner"><div class="field"><label class="field-label" for="pixel-style">Pixel style</label><select id="pixel-style"><option value="rounded" selected>Soft squares</option><option value="dots">Little dots</option><option value="microdots">Pin dots</option><option value="soft">Extra-rounded</option><option value="diamond">Diamonds</option><option value="hexagons">Hexagons</option><option value="bars">Short bars</option><option value="vertical">Vertical pills</option><option value="square">Classic squares</option></select></div><div class="field"><label class="field-label" for="corner-style">Corner frames</label><select id="corner-style"><option value="rounded" selected>Smooth</option><option value="circle">Round</option><option value="square">Square</option></select></div><div class="field"><label class="field-label" for="qr-size">Export size</label><select id="qr-size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select></div><div class="field"><label class="field-label" for="correction">Error correction</label><select id="correction"><option value="L">Low</option><option value="M" selected>Medium</option><option value="Q">Quartile</option><option value="H">High</option></select></div><div class="field"><label class="field-label" for="quiet-zone">Quiet zone</label><select id="quiet-zone"><option value="4">Compact</option><option value="8" selected>Comfy</option><option value="12">Extra roomy</option></select></div></div></details>
         </section>
       </section>
     </main>
@@ -394,6 +394,19 @@
               if(finders.some(([top,left])=>row>=top&&row<top+7&&column>=left&&column<left+7))continue;
               if(!qr.isDark(row,column))continue;
               const px=padding+column*cell,py=padding+row*cell;
+              if(pixelStyle==="microdots"){
+                context.fillStyle=ink;context.beginPath();context.arc(px+cell/2,py+cell/2,cell*.32,0,Math.PI*2);context.fill();continue;
+              }
+              if(pixelStyle==="hexagons"){
+                const radius=cell*.47,cx=px+cell/2,cy=py+cell/2;
+                context.fillStyle=ink;context.beginPath();
+                for(let point=0;point<6;point++){
+                  const angle=point*Math.PI/3,x=cx+Math.cos(angle)*radius,y=cy+Math.sin(angle)*radius;
+                  if(point===0)context.moveTo(x,y);else context.lineTo(x,y);
+                }
+                context.closePath();context.fill();continue;
+              }
+              if(pixelStyle==="vertical"){roundedRect(px+cell*.29,py+cell*.06,cell*.42,cell*.88,cell*.21,ink);continue}
               if(pixelStyle==="bars"){roundedRect(px+cell*.06,py+cell*.27,cell*.88,cell*.46,cell*.23,ink);continue}
               if(pixelStyle==="diamond"){
                 const radius=cell*.44,cx=px+cell/2,cy=py+cell/2;

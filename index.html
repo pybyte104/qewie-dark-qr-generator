@@ -317,8 +317,8 @@
         <section class="card preview" aria-label="QR code preview and download">
           <div class="preview-top"><div class="preview-title">Your code</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
           <div class="preview-stage"><div class="qr-paper"><div id="qrcode"><div class="placeholder" aria-label="QR code preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h13v13H5zM30 5h13v13H30zM5 30h13v13H5zM30 30h5v5h-5zM38 30h5v5h-5zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h5v5H9zM34 9h5v5h-5zM9 34h5v5h-5z"/></svg></div></div></div></div>
-          <p class="preview-caption" id="caption">A clear, high-contrast QR code ready to share.</p>
-          <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy PNG</button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download PNG</button></div>
+          <p class="preview-caption" id="caption">Your QR code, styled as a share-ready card when exported.</p>
+          <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy card</button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download card</button></div>
           <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Everything is made in your browser. Your links, passwords, and images are never uploaded or stored.</div>
         </section>
         <section class="card appearance-panel" aria-label="Customize QR code appearance">
@@ -456,7 +456,30 @@
               roundedRect(x,y,box,box,r,paper);
               context.drawImage(logoImage,x+(box-logoSize)/2,y+(box-logoSize)/2,logoSize,logoSize);
             }
-            target.replaceChildren(output);latestCanvas=output;qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;
+            const scale=size/512,cardWidth=Math.max(760,output.width/scale+144),cardHeight=cardWidth+190,card=document.createElement("canvas");
+            card.width=Math.round(cardWidth*scale);card.height=Math.round(cardHeight*scale);
+            const cardContext=card.getContext("2d");cardContext.scale(scale,scale);
+            function cardRoundRect(x,y,width,height,radius,color){
+              radius=Math.min(radius,width/2,height/2);cardContext.fillStyle=color;cardContext.beginPath();cardContext.moveTo(x+radius,y);cardContext.arcTo(x+width,y,x+width,y+height,radius);cardContext.arcTo(x+width,y+height,x,y+height,radius);cardContext.arcTo(x,y+height,x,y,radius);cardContext.arcTo(x,y,x+width,y,radius);cardContext.closePath();cardContext.fill();
+            }
+            const background=cardContext.createLinearGradient(0,0,cardWidth,cardHeight);
+            background.addColorStop(0,ink);background.addColorStop(1,"#11151b");
+            cardRoundRect(0,0,cardWidth,cardHeight,34,background);
+            cardContext.save();cardContext.globalAlpha=.12;cardContext.fillStyle=paper;cardContext.beginPath();cardContext.arc(cardWidth-64,118,132,0,Math.PI*2);cardContext.fill();cardContext.restore();
+            cardContext.strokeStyle="rgba(255,255,255,.16)";cardContext.lineWidth=1;cardContext.beginPath();cardContext.roundRect(.5,.5,cardWidth-1,cardHeight-1,34);cardContext.stroke();
+            cardContext.fillStyle=paper;cardContext.font="700 16px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="left";cardContext.fillText("QORI",48,60);
+            cardContext.fillStyle="rgba(255,255,255,.62)";cardContext.font="600 11px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="right";cardContext.fillText("QR STUDIO",cardWidth-48,60);
+            cardContext.fillStyle=paper;cardContext.font="600 31px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="center";
+            cardContext.fillText(mode==="wifi"?"Connect in one scan":mode==="text"?"A little note to keep":"A link worth sharing",cardWidth/2,126);
+            cardContext.fillStyle="rgba(255,255,255,.68)";cardContext.font="500 14px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.fillText("Scan with your camera",cardWidth/2,158);
+            const qrX=(cardWidth-output.width/scale)/2,qrY=198,qrFrame=14;
+            cardRoundRect(qrX-qrFrame,qrY-qrFrame,output.width/scale+qrFrame*2,output.height/scale+qrFrame*2,18,paper);
+            cardContext.drawImage(output,qrX,qrY,output.width/scale,output.height/scale);
+            const dividerY=qrY+output.height/scale+54;
+            cardContext.strokeStyle="rgba(255,255,255,.18)";cardContext.lineWidth=1;cardContext.beginPath();cardContext.moveTo(48,dividerY);cardContext.lineTo(cardWidth-48,dividerY);cardContext.stroke();
+            cardContext.fillStyle=paper;cardContext.font="600 12px -apple-system, BlinkMacSystemFont, sans-serif";cardContext.textAlign="left";cardContext.fillText("MADE TO BE SHARED",48,dividerY+34);
+            cardContext.fillStyle="rgba(255,255,255,.58)";cardContext.textAlign="right";cardContext.fillText("QORI  ·  "+(mode==="wifi"?"WI-FI":mode.toUpperCase()),cardWidth-48,dividerY+34);
+            target.replaceChildren(output);latestCanvas=card;qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;
             showStatus(logoImage?"Ready · logo protected":"Ready to scan");
           }catch(error){placeholder();showStatus("That’s a lot to fit in one QR code",true)}
         },90);
@@ -465,7 +488,7 @@
         mode=button.dataset.mode;
         document.querySelectorAll(".tab").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active))});
         document.querySelectorAll(".mode-panel").forEach(panel=>panel.hidden=panel.id!==`${mode}-panel`);
-        $("caption").textContent=mode==="wifi"?"Scan to join this Wi-Fi network.":mode==="text"?"A text QR code, ready to share.":"A clear, high-contrast QR code ready to share.";
+        $("caption").textContent=mode==="wifi"?"A Wi-Fi card, ready to share.":mode==="text"?"A text card, ready to share.":"Your QR code, styled as a share-ready card when exported.";
         render();
       }));
       ["url-value","text-value","wifi-name","wifi-password","wifi-security","wifi-hidden","dark-color","light-color","pixel-style","corner-style","qr-size","correction","quiet-zone"].forEach(id=>$(id).addEventListener("input",render));
@@ -483,7 +506,7 @@
         image.onerror=()=>{URL.revokeObjectURL(logoObjectUrl);logoObjectUrl=null;showStatus("That image could not be opened",true)};image.src=logoObjectUrl;
       });
       $("remove-logo").addEventListener("click",removeLogo);
-      downloadButton.addEventListener("click",()=>{if(!latestCanvas)return;const link=document.createElement("a");link.download="qori-qr-code.png";link.href=latestCanvas.toDataURL("image/png");link.click()});
+      downloadButton.addEventListener("click",()=>{if(!latestCanvas)return;const link=document.createElement("a");link.download=`qori-${mode}-card.png`;link.href=latestCanvas.toDataURL("image/png");link.click()});
       copyButton.addEventListener("click",async()=>{
         if(!latestCanvas)return;
         try{if(!navigator.clipboard||!window.ClipboardItem)throw new Error("Clipboard unavailable");const blob=await new Promise(resolve=>latestCanvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export failed");await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);showStatus("Copied to clipboard!")}

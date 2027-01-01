@@ -6,9 +6,6 @@
   <meta name="theme-color" content="#1e1e2e">
   <meta name="description" content="Create and customize QR codes for links, text, and Wi-Fi with Qori.">
   <title>Qori — QR code studio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{color-scheme:dark;--base:#1e1e2e;--mantle:#181825;--crust:#11111b;--surface0:#313244;--surface1:#45475a;--overlay0:#6c7086;--subtext:#a6adc8;--text:#cdd6f4;--lavender:#b4befe;--mauve:#cba6f7;--pink:#f5c2e7;--green:#a6e3a1;--red:#f38ba8;--border:rgba(205,214,244,.1);--shadow:0 20px 70px rgba(8,8,16,.32);--radius:22px}
     *{box-sizing:border-box}
@@ -80,6 +77,91 @@
       #qrcode{width:min(236px,calc(100vw - 140px))}
     }
     @media(max-width:370px){.shell{padding-right:13px;padding-left:13px}.settings,.preview{padding:14px}.preview-stage{padding:12px}}
+    :root{--base:#111318;--mantle:#191c22;--crust:#14171c;--surface0:#22262e;--surface1:#303540;--overlay0:#7e8795;--subtext:#a9b0bc;--text:#e5e8ed;--lavender:#b9c3e6;--mauve:#b9c3e6;--border:#292e37;--radius:12px;--shadow:none}
+    html{background:var(--base)}
+    body{min-height:100vh;background:var(--base);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0}
+    .shell{width:min(980px,100%);padding:0 28px 36px}
+    header{height:64px;border-color:var(--border)}
+    .brand{gap:9px;font:600 16px ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.03em}
+    .brand-mark{width:26px;height:26px;border-radius:6px;background:var(--surface1);color:var(--text);box-shadow:none}
+    .brand-mark svg{width:16px;height:16px}
+    .header-pill{padding:0;border:0;background:transparent;color:var(--overlay0);font-size:10px;font-weight:600;letter-spacing:.1em}
+    main{padding-top:0}
+    .hero{max-width:none;margin:0 0 25px;padding:38px 0 8px;text-align:left}
+    .hero-copy{position:static}
+    .eyebrow{color:var(--overlay0);font-size:10px;letter-spacing:.12em}
+    h1{margin:12px 0 8px;font:600 clamp(30px,5vw,38px)/1.15 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.055em}
+    .hero .headline-accent{color:var(--text);background:none;-webkit-text-fill-color:currentColor}
+    .hero .intro{max-width:470px;margin:0;color:var(--subtext);font-size:13px;line-height:1.55}
+    .workspace{grid-template-columns:minmax(0,1.08fr) minmax(290px,.92fr);gap:14px;align-items:start}
+    .card{border:1px solid var(--border);border-radius:var(--radius);background:var(--mantle);box-shadow:none}
+    .settings,.preview{padding:20px}
+    .card-heading,.preview-title{font:600 14px "DM Sans",sans-serif;letter-spacing:0}
+    .step{color:var(--overlay0);font:500 10px "DM Sans",sans-serif;letter-spacing:.08em}
+    .tabs{gap:3px;padding:3px;margin-bottom:18px;border:1px solid var(--border);border-radius:8px;background:var(--crust)}
+    .tab{min-height:38px;padding:8px;border-radius:5px;color:var(--subtext);font-size:12px;font-weight:500}
+    .tab.active{background:var(--surface0);color:var(--text);box-shadow:none}
+    .field-label{color:var(--text);font-size:12px;font-weight:500}
+    .text-input,textarea,select{min-height:42px;padding:10px 11px;border:1px solid var(--border);border-radius:7px;background:var(--crust);color:var(--text);font-size:13px}
+    .text-input:focus,textarea:focus,select:focus{border-color:var(--lavender);box-shadow:0 0 0 2px rgba(185,195,230,.1)}
+    .section-rule{margin:16px 0;background:var(--border)}
+    .section-title{margin-bottom:10px;font:500 12px "DM Sans",sans-serif}
+    .section-title small{font-size:10px}
+    .presets{gap:6px}
+    .preset{min-height:52px;padding:7px 4px 6px;border-color:var(--border);border-radius:7px;background:var(--crust);box-shadow:none}
+    .preset:hover{transform:none;border-color:var(--overlay0)}
+    .preset.active{border-color:var(--lavender);background:var(--surface0);box-shadow:none}
+    .swatch{width:11px;height:11px}
+    .preset-name{font-size:9px;font-weight:500}
+    .color-grid{gap:7px;margin-top:8px}
+    .color-control{min-height:42px;padding:6px 8px;border-color:var(--border);border-radius:7px;background:var(--crust)}
+    .color-control input[type=color]{width:24px;height:24px}
+    .color-name{font-size:10px}
+    .logo-row{gap:8px}
+    .logo-button{min-height:38px;padding:8px 10px;border:1px solid var(--border);border-radius:7px;background:var(--crust);font-size:11px;font-weight:500}
+    .logo-button:hover{border-color:var(--lavender);color:var(--text)}
+    .logo-button svg{color:var(--subtext)}
+    .logo-hint{font-size:10px}
+    .advanced{margin-top:12px;border-color:var(--border);border-radius:7px;background:transparent}
+    .advanced summary{padding:11px;color:var(--subtext);font-size:11px;font-weight:500}
+    .advanced summary:after{color:var(--overlay0)}
+    .advanced-inner{gap:9px;padding:0 10px 10px}
+    .advanced-inner select{min-height:38px;font-size:11px}
+    .preview{position:sticky;top:14px}
+    .preview-top{margin-bottom:12px}
+    .status{font-size:10px}
+    .status:before{box-shadow:none}
+    .preview-stage{min-height:280px;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--crust)}
+    .preview-stage:before{display:none}
+    .qr-paper{padding:9px;border:0;border-radius:4px;background:#fff;box-shadow:none;transform:none}
+    .qr-paper:hover{transform:none}
+    #qrcode{width:min(220px,62vw);border-radius:0}
+    #qrcode canvas{border-radius:0}
+    .preview-caption{margin-top:10px;color:var(--subtext);font-size:10px}
+    .actions{grid-template-columns:1fr 1fr;gap:7px;margin-top:14px}
+    .action{min-height:42px;padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--surface0);font-size:11px;font-weight:500;box-shadow:none}
+    .action:hover:not(:disabled){filter:none;transform:none;border-color:var(--overlay0)}
+    .action.primary{border-color:var(--lavender);background:var(--lavender);color:#171a20;box-shadow:none;font-weight:600}
+    .action.primary:hover:not(:disabled){background:#c9d1ed;border-color:#c9d1ed}
+    .privacy{margin-top:12px;color:var(--overlay0);font-size:9px}
+    .privacy svg{color:var(--subtext)}
+    footer{margin-top:20px;padding-top:12px;border-color:var(--border);color:var(--overlay0);font-size:10px}
+    footer a{color:var(--subtext)}
+    @media(max-width:760px){
+      .shell{padding:0 16px calc(22px + env(safe-area-inset-bottom))}
+      header{height:58px}
+      .hero{margin-bottom:17px;padding:29px 0 4px}
+      h1{font-size:clamp(30px,8vw,36px)}
+      .workspace{grid-template-columns:1fr;gap:11px}
+      .settings,.preview{padding:16px}
+      .preview{position:static}
+      .preview-stage{min-height:0;padding:14px}
+      #qrcode{width:min(220px,calc(100vw - 120px))}
+      .actions{position:static;margin:13px 0 0;padding:0;border:0;background:none;backdrop-filter:none}
+      .action{min-height:44px}
+      footer{margin-top:17px}
+    }
+    @media(max-width:370px){.shell{padding-right:12px;padding-left:12px}.settings,.preview{padding:13px}.preset{min-height:48px}.swatch{width:9px;height:9px}.preset-name{font-size:8px}}
     :root{--radius:14px;--shadow:0 12px 30px rgba(8,8,16,.16)}
     body{background:var(--base);letter-spacing:0}
     .shell{width:min(1040px,100%);padding-bottom:42px}

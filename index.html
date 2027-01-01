@@ -294,6 +294,14 @@
       .actions{position:fixed;z-index:30;right:0;bottom:0;left:0;grid-template-columns:.82fr 1.18fr;gap:9px;margin:0;padding:12px 17px calc(12px + env(safe-area-inset-bottom));border:0;border-top:1px solid rgba(222,231,245,.1);border-radius:0;background:rgba(17,20,27,.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
       .action{min-height:49px}
     }
+    .preview-stage{min-height:0;padding:24px}
+    .qr-paper{padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+    .qr-paper:hover{transform:none}
+    #qrcode{width:min(280px,72vw);height:auto;aspect-ratio:4/5;overflow:visible;border-radius:18px;filter:drop-shadow(0 18px 28px rgba(0,0,0,.32))}
+    #qrcode canvas{border-radius:18px;image-rendering:auto}
+    .placeholder{border-radius:18px}
+    @media(max-width:760px){.preview-stage{padding:18px}#qrcode{width:min(280px,76vw)}}
+    @media(max-width:375px){#qrcode{width:min(260px,76vw)}}
   </style>
 </head>
 <body>
@@ -315,9 +323,9 @@
           <div id="wifi-panel" class="mode-panel" hidden><div class="wifi-fields"><div><label class="field-label" for="wifi-name">Network name</label><input id="wifi-name" class="text-input" type="text" placeholder="e.g. Studio Wi-Fi" autocomplete="off"></div><div><label class="field-label" for="wifi-password">Password</label><input id="wifi-password" class="text-input" type="password" placeholder="Your network password" autocomplete="new-password"></div><div class="select-row"><div><label class="field-label" for="wifi-security">Security</label><select id="wifi-security"><option value="WPA">WPA / WPA2</option><option value="WEP">WEP</option><option value="nopass">Open network</option></select></div><label class="check-control"><input id="wifi-hidden" type="checkbox"> Hidden network</label></div></div></div>
         </section>
         <section class="card preview" aria-label="QR code preview and download">
-          <div class="preview-top"><div class="preview-title">Your code</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
+          <div class="preview-top"><div class="preview-title">Card preview</div><div id="status" class="status" role="status" aria-live="polite">Enter content</div></div>
           <div class="preview-stage"><div class="qr-paper"><div id="qrcode"><div class="placeholder" aria-label="QR code preview"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 5h13v13H5zM30 5h13v13H30zM5 30h13v13H5zM30 30h5v5h-5zM38 30h5v5h-5zM30 38h5v5h-5zM38 38h5v5h-5z"/><path d="M9 9h5v5H9zM34 9h5v5h-5zM9 34h5v5h-5z"/></svg></div></div></div></div>
-          <p class="preview-caption" id="caption">Your QR code, styled as a share-ready card when exported.</p>
+          <p class="preview-caption" id="caption">Live preview of your selected export design.</p>
           <div class="actions"><button class="action" id="copy-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy card</button><button class="action primary" id="download-button" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Download card</button></div>
           <div class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>Everything is made in your browser. Your links, passwords, and images are never uploaded or stored.</div>
         </section>
@@ -539,7 +547,7 @@
               cardContext.fillStyle=theme.accent;
               [[cardWidth-60,cardHeight-60],[48,cardHeight-60],[cardWidth-60,92]].forEach(([x,y])=>cardContext.fillRect(x,y,12,12));
             }
-            target.replaceChildren(output);latestCanvas=card;qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;
+            target.replaceChildren(card);latestCanvas=card;qrReady=true;copyButton.disabled=false;downloadButton.disabled=false;
             showStatus(logoImage?"Ready · logo protected":"Ready to scan");
           }catch(error){placeholder();showStatus("That’s a lot to fit in one QR code",true)}
         },90);

@@ -647,7 +647,19 @@
       });
       copyButton.addEventListener("click",async()=>{
         if(!latestCanvas)return;
-        try{if(!navigator.clipboard||!window.ClipboardItem)throw new Error("Clipboard unavailable");const blob=await new Promise(resolve=>latestCanvas.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export failed");await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);showStatus("Copied to clipboard!")}
+        try{
+          if(!navigator.clipboard||!window.ClipboardItem)throw new Error("Clipboard unavailable");
+          const rounded=document.createElement("canvas");rounded.width=latestCanvas.width;rounded.height=latestCanvas.height;
+          const context=rounded.getContext("2d");if(!context)throw new Error("PNG export failed");
+          const radius=Math.min(rounded.width,rounded.height)*.05;
+          context.beginPath();context.moveTo(radius,0);context.lineTo(rounded.width-radius,0);
+          context.arcTo(rounded.width,0,rounded.width,radius,radius);context.lineTo(rounded.width,rounded.height-radius);
+          context.arcTo(rounded.width,rounded.height,rounded.width-radius,rounded.height,radius);context.lineTo(radius,rounded.height);
+          context.arcTo(0,rounded.height,0,rounded.height-radius,radius);context.lineTo(0,radius);
+          context.arcTo(0,0,radius,0,radius);context.closePath();context.clip();context.drawImage(latestCanvas,0,0);
+          const blob=await new Promise(resolve=>rounded.toBlob(resolve,"image/png"));if(!blob)throw new Error("PNG export failed");
+          await navigator.clipboard.write([new ClipboardItem({"image/png":blob})]);showStatus("Copied rounded PNG!");
+        }
         catch(error){showStatus("Clipboard unavailable — try Download PNG",true)}
       });
       if(!window.qrcode)showStatus("QR helper could not load",true);else render();
